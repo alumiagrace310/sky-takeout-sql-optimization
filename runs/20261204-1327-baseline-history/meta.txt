@@ -1,0 +1,9 @@
+experiment=historyOrders baseline
+date=2026-12-04T13:30:28+08:00
+base_http=http://127.0.0.1:18080
+db=sky_take_out_bench
+orders	100000
+order_detail	300000
+user	1000
+orders	0	PRIMARY	1	id	A	0	NULL	NULL		BTREE			YES	NULL
+order_detail	0	PRIMARY	1	id	A	0	NULL	NULL		BTREE			YES	NULL

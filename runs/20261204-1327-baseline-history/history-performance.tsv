@@ -1,0 +1,12 @@
+57	375	11.718	100000	1	SELECT count(0) FROM orders WHERE user_id = 100001
+59	375	47.819	100010	10	select * from orders\n         WHERE  user_id = 100001 \n        order by order_time desc\n LIMIT 10
+61	375	58.756	300000	3	select * from order_detail where order_id = 1
+63	375	62.889	300000	3	select * from order_detail where order_id = 2
+65	375	58.875	300000	3	select * from order_detail where order_id = 3
+67	375	58.948	300000	3	select * from order_detail where order_id = 4
+69	375	59.020	300000	3	select * from order_detail where order_id = 5
+71	375	66.694	300000	3	select * from order_detail where order_id = 6
+73	375	57.161	300000	3	select * from order_detail where order_id = 7
+75	375	58.976	300000	3	select * from order_detail where order_id = 8
+77	375	59.483	300000	3	select * from order_detail where order_id = 9
+79	375	62.103	300000	3	select * from order_detail where order_id = 10

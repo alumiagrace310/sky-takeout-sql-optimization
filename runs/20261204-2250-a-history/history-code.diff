@@ -1,0 +1,72 @@
+--- OrderDetailMapper.java ---
+--- source/sky-take-out-baseline/sky-server/src/main/java/com/sky/mapper/OrderDetailMapper.java	2023-05-15 15:25:25.574368400 +0800
++++ source/sky-take-out-optimized/sky-server/src/main/java/com/sky/mapper/OrderDetailMapper.java	2026-12-04 22:50:52.844692562 +0800
+@@ -2,6 +2,7 @@
+ 
+ import com.sky.entity.OrderDetail;
+ import org.apache.ibatis.annotations.Mapper;
++import org.apache.ibatis.annotations.Param;
+ import org.apache.ibatis.annotations.Select;
+ 
+ import java.util.List;
+@@ -21,4 +22,18 @@
+      */
+     @Select("select * from order_detail where order_id = #{orderId}")
+     List<OrderDetail> getByOrderId(Long orderId);
++
++    /**
++     * 根据多个订单 id 一次查询订单明细，避免每条订单一次查询（N+1）
++     * @param orderIds
++     * @return
++     */
++    @Select("<script>" +
++            "select * from order_detail where order_id in " +
++            "<foreach collection='orderIds' item='orderId' open='(' separator=',' close=')'>" +
++            "#{orderId}" +
++            "</foreach> " +
++            "order by id" +
++            "</script>")
++    List<OrderDetail> getByOrderIds(@Param("orderIds") List<Long> orderIds);
+ }
+--- OrderServiceImpl.java ---
+--- source/sky-take-out-baseline/sky-server/src/main/java/com/sky/service/impl/OrderServiceImpl.java	2023-05-15 15:25:42.602752200 +0800
++++ source/sky-take-out-optimized/sky-server/src/main/java/com/sky/service/impl/OrderServiceImpl.java	2026-12-04 22:50:52.844692562 +0800
+@@ -33,6 +33,7 @@
+ import java.math.BigDecimal;
+ import java.time.LocalDateTime;
+ import java.util.ArrayList;
++import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+@@ -280,16 +281,23 @@
+ 
+         // 查询出订单明细，并封装入OrderVO进行响应
+         if (page != null && page.getTotal() > 0) {
+-            for (Orders orders : page) {
+-                Long orderId = orders.getId();// 订单id
+-
+-                // 查询订单明细
+-                List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(orderId);
++            // A：一次查出当前页所有订单明细，避免每条订单一次查询（N+1）
++            List<Long> orderIds = page.getResult().stream()
++                    .map(Orders::getId)
++                    .collect(Collectors.toList());
++
++            // page.getTotal() > 0 但页码超出末页时，result 为空；此时不能拼出 IN ()
++            Map<Long, List<OrderDetail>> orderDetailMap = Collections.emptyMap();
++            if (!orderIds.isEmpty()) {
++                List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderIds(orderIds);
++                orderDetailMap = orderDetailList.stream()
++                        .collect(Collectors.groupingBy(OrderDetail::getOrderId));
++            }
+ 
++            for (Orders orders : page) {
+                 OrderVO orderVO = new OrderVO();
+                 BeanUtils.copyProperties(orders, orderVO);
+-                orderVO.setOrderDetailList(orderDetails);
+-
++                orderVO.setOrderDetailList(orderDetailMap.getOrDefault(orders.getId(), Collections.emptyList()));
+                 list.add(orderVO);
+             }
+         }

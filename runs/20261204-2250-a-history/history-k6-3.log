@@ -1,0 +1,29 @@
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 748     49.482772/s
+    checks_succeeded...: 100.00% 748 out of 748
+    checks_failed......: 0.00%   0 out of 748
+
+    ✓ http 200
+    ✓ business code 1
+
+    HTTP
+    http_req_duration..............: avg=201.44ms p(50)=200.84ms p(95)=220.01ms p(99)=227.79ms max=236.28ms
+      { expected_response:true }...: avg=201.44ms p(50)=200.84ms p(95)=220.01ms p(99)=227.79ms max=236.28ms
+    http_req_failed................: 0.00%  0 out of 374
+    http_reqs......................: 374    24.741386/s
+
+    EXECUTION
+    iteration_duration.............: avg=201.64ms p(50)=201.03ms p(95)=220.18ms p(99)=228.01ms max=236.44ms
+    iterations.....................: 374    24.741386/s
+    vus............................: 5      min=5        max=5
+    vus_max........................: 5      min=5        max=5
+
+    NETWORK
+    data_received..................: 3.5 MB 228 kB/s
+    data_sent......................: 91 kB  6.0 kB/s
+
+
+

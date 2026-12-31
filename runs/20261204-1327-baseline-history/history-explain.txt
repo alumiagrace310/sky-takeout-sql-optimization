@@ -1,0 +1,14 @@
+### indexes
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+orders	0	PRIMARY	1	id	A	0	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+order_detail	0	PRIMARY	1	id	A	0	NULL	NULL		BTREE			YES	NULL
+### count
+EXPLAIN
+-> Aggregate: count(0)  (cost=11160 rows=1) (actual time=14.8..14.8 rows=1 loops=1)\n    -> Filter: (sky_take_out_bench.orders.user_id = 100001)  (cost=10170 rows=9905) (actual time=0.0925..14.8 rows=100 loops=1)\n        -> Table scan on orders  (cost=10170 rows=99051) (actual time=0.0913..12.2 rows=100000 loops=1)\n
+### page
+EXPLAIN
+-> Limit: 10 row(s)  (cost=10170 rows=10) (actual time=49.8..49.8 rows=10 loops=1)\n    -> Sort: sky_take_out_bench.orders.order_time DESC, limit input to 10 row(s) per chunk  (cost=10170 rows=99051) (actual time=49.8..49.8 rows=10 loops=1)\n        -> Filter: (sky_take_out_bench.orders.user_id = 100001)  (cost=10170 rows=99051) (actual time=0.044..49.8 rows=100 loops=1)\n            -> Table scan on orders  (cost=10170 rows=99051) (actual time=0.0426..47 rows=100000 loops=1)\n
+### detail
+EXPLAIN
+-> Filter: (sky_take_out_bench.order_detail.order_id = 1)  (cost=30190 rows=29925) (actual time=0.0467..70.3 rows=3 loops=1)\n    -> Table scan on order_detail  (cost=30190 rows=299250) (actual time=0.0451..62.1 rows=300000 loops=1)\n

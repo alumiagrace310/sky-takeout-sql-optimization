@@ -1,0 +1,5 @@
+2026-12-04 22:46:45.576116	338	select @@version_comment limit 1
+2026-12-04 22:46:45.728653	333	select * from orders\n         WHERE  user_id = 100001 \n        order by order_time desc\n LIMIT 10
+2026-12-04 22:46:45.791333	333	select * from order_detail where order_id in  (  1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 , 10 )  order by id
+2026-12-04 22:46:46.019171	339	select @@version_comment limit 1
+2026-12-04 22:46:46.033807	340	select @@version_comment limit 1

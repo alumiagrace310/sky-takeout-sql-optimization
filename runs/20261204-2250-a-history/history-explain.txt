@@ -1,0 +1,9 @@
+--- count ---
+EXPLAIN
+-> Aggregate: count(0)  (cost=11160 rows=1) (actual time=19.3..19.3 rows=1 loops=1)\n    -> Filter: (orders.user_id = 100001)  (cost=10170 rows=9905) (actual time=0.147..19.3 rows=100 loops=1)\n        -> Table scan on orders  (cost=10170 rows=99051) (actual time=0.146..15.8 rows=100000 loops=1)\n
+--- page ---
+EXPLAIN
+-> Limit: 10 row(s)  (cost=10170 rows=10) (actual time=60.7..60.7 rows=10 loops=1)\n    -> Sort: orders.order_time DESC, limit input to 10 row(s) per chunk  (cost=10170 rows=99051) (actual time=60.7..60.7 rows=10 loops=1)\n        -> Filter: (orders.user_id = 100001)  (cost=10170 rows=99051) (actual time=0.0759..60.5 rows=100 loops=1)\n            -> Table scan on orders  (cost=10170 rows=99051) (actual time=0.074..56.8 rows=100000 loops=1)\n
+--- detail IN ---
+EXPLAIN
+-> Filter: (order_detail.order_id in (1,2,3,4,5,6,7,8,9,10))  (cost=30190 rows=149625) (actual time=0.0527..86.7 rows=30 loops=1)\n    -> Index scan on order_detail using PRIMARY  (cost=30190 rows=299250) (actual time=0.0515..76.1 rows=300000 loops=1)\n
